@@ -1,0 +1,177 @@
+@layer elven.components {
+  .toggle {
+    /* Private custom properties: sizes set the geometry, states the colors. */
+    --_padding: var(--elven-space-5);
+    --_edge: var(--elven-color-ornament);
+    --_fill: transparent;
+    --_ribbon-width: 0.75em;
+    --_ribbon-drop: 1.5em;
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-block-size: var(--elven-size-control-md);
+    padding-inline: var(--_padding);
+    border: 0;
+    border-radius: var(--elven-radius-sm);
+    box-shadow: inset 0 0 0 calc(var(--elven-ornament-width) * 1.5) var(--_edge);
+    background-color: var(--_fill);
+    color: var(--elven-color-accent-text);
+
+    font-family: var(--elven-font-display);
+    font-size: var(--elven-font-size-lg);
+    font-weight: var(--elven-font-weight-semibold);
+    font-variant-caps: all-small-caps;
+    letter-spacing: var(--elven-letter-spacing-caps);
+    line-height: var(--elven-line-height-tight);
+    white-space: nowrap;
+
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color var(--elven-duration-fast) var(--elven-ease-dissolve),
+      box-shadow var(--elven-duration-fast) var(--elven-ease-dissolve);
+  }
+
+  .label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--elven-space-2);
+  }
+
+  .toggle:hover:not(:disabled) {
+    --_edge: var(--elven-color-accent);
+  }
+
+  .toggle:focus-visible {
+    outline: var(--elven-focus-width) solid var(--elven-color-focus);
+    outline-offset: var(--elven-focus-offset);
+  }
+
+  .toggle:active:not(:disabled) {
+    translate: 0 1px;
+  }
+
+  .toggle:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  /*
+   * The ribbon: a bookmark of red wax-colored silk that drops from the top
+   * edge when the toggle is pressed and is pulled back up when released.
+   * Its notched end is symmetric, so it reads the same in right-to-left text.
+   */
+  .ribbon {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: calc(var(--_padding) * 0.6);
+    inline-size: var(--_ribbon-width);
+    block-size: 0;
+    background: linear-gradient(90deg, var(--elven-color-wax), var(--elven-color-wax-light) 45%, var(--elven-color-wax));
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+    pointer-events: none;
+    transition: block-size var(--elven-duration-base) var(--elven-ease-dissolve);
+  }
+
+  /* The end keeps room for the ribbon and a gap beside it, so it never touches the label. */
+  .toggle[data-indicator='ribbon'] {
+    padding-inline-end: calc(var(--_padding) + var(--_ribbon-width) + var(--elven-space-1));
+  }
+
+  /*
+   * Candlelight: pressed, the plate is lit from below as if a candle stood in
+   * front of it, and the light breathes a little; released, it fades out.
+   * The light stays low and soft, so the label keeps its contrast.
+   */
+  .toggle[data-indicator='glow'] {
+    isolation: isolate;
+  }
+
+  .toggle[data-indicator='glow']::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(ellipse 70% 90% at 50% 120%, var(--elven-color-ornament), transparent 75%);
+    opacity: 0;
+    transition: opacity var(--elven-duration-slow) var(--elven-ease-dissolve);
+    pointer-events: none;
+  }
+
+  .toggle[data-indicator='glow'][data-state='on']::before {
+    opacity: 0.45;
+    animation: candlelight 2.4s ease-in-out infinite alternate;
+  }
+
+  /* An uneven breath, like a flame moved by the air. */
+  @keyframes candlelight {
+    0% {
+      opacity: 0.45;
+    }
+
+    35% {
+      opacity: 0.34;
+    }
+
+    60% {
+      opacity: 0.5;
+    }
+
+    100% {
+      opacity: 0.4;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .toggle[data-indicator='glow'][data-state='on']::before {
+      animation: none;
+    }
+  }
+
+  /* Pressed: the plate darkens a little and the ribbon hangs down. */
+  .toggle[data-state='on'] {
+    --_fill: var(--elven-color-accent-subtle);
+    --_edge: var(--elven-color-ornament-shade);
+  }
+
+  .toggle[data-state='on'] .ribbon {
+    block-size: var(--_ribbon-drop);
+  }
+
+  /* Sizes */
+  .toggle[data-size='sm'] {
+    --_padding: var(--elven-space-3);
+    min-block-size: var(--elven-size-control-sm);
+    font-size: var(--elven-font-size-md);
+  }
+
+  .toggle[data-size='lg'] {
+    --_padding: var(--elven-space-6);
+    min-block-size: var(--elven-size-control-lg);
+    font-size: var(--elven-font-size-xl);
+  }
+
+  /* Forced colors drop fills and pictures, so the pressed state becomes the system highlight. */
+  @media (forced-colors: active) {
+    .toggle {
+      border: 1px solid ButtonText;
+    }
+
+    .toggle[data-state='on'] {
+      forced-color-adjust: none;
+      border-color: Highlight;
+      background-color: Highlight;
+      color: HighlightText;
+    }
+
+    .ribbon,
+    .toggle[data-indicator='glow']::before {
+      display: none;
+    }
+  }
+}
