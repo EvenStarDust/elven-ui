@@ -76,6 +76,10 @@
     --elven-bark-600: #6a4428;
     --elven-bark-900: #3b2414;
 
+    /* Rag paper and kraft: the paper of framed cards */
+    --elven-rag-50: #f2ede3;
+    --elven-rag-300: #e4d1ad;
+
     /* Old vellum, iron-gall ink, rubric red and sealing wax: a manuscript page */
     --elven-vellum-100: #efddb0;
     --elven-vellum-300: #e2cb96;

@@ -24,6 +24,8 @@
     --elven-color-vellum-light: var(--elven-vellum-100);
     --elven-color-vellum-shade: var(--elven-vellum-500);
     --elven-color-vellum-ink: var(--elven-gall-900);
+    --elven-color-paper: var(--elven-rag-50);
+    --elven-color-paper-kraft: var(--elven-rag-300);
     --elven-color-rubric: var(--elven-rubric-700);
     --elven-color-wax: var(--elven-wax-700);
     --elven-color-wax-light: var(--elven-wax-400);
