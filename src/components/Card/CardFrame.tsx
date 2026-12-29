@@ -147,7 +147,8 @@ export function CardFrameArt({ id, frame }: { id: string; frame: Exclude<CardFra
       <svg className={styles.defs} focusable="false">
         <PaperFilter id={`${id}-paper`} kind={paper} />
         {extra && <PaperFilter id={`${id}-paper-extra`} kind={extra} />}
-        {seal && <SealDefs id={`${id}-seal`} />}
+        {/* Its own ids: a sealed card in an envelope also has the envelope's seal. */}
+        {seal && <SealDefs id={`${id}-frame-seal`} />}
         {frame === 'baroque' && <GoldDefs id={id} />}
       </svg>
 
@@ -211,7 +212,7 @@ export function CardFrameArt({ id, frame }: { id: string; frame: Exclude<CardFra
       )}
       {seal && (
         <div className={styles.seal}>
-          <SealArt id={`${id}-seal`} motif={seal} />
+          <SealArt id={`${id}-frame-seal`} motif={seal} />
         </div>
       )}
     </div>

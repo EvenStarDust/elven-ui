@@ -34,13 +34,23 @@
   }
 
   /*
-   * Old paper looks the same in every theme, so text on it takes the vellum
-   * ink. The text tokens are pointed at it too, so content styled with them
-   * stays readable on paper in Mirkwood.
+   * Old paper looks the same in every theme, so whatever sits on it has to
+   * read on light paper, even in Mirkwood. The tokens that components paint
+   * text, fields and focus rings with are pointed at colors already checked
+   * against the paper (see themes.test.ts), so an Input or a Badge inside a
+   * framed card doesn't keep a dark theme's surface under dark ink.
    */
   .card:not([data-frame='plain']) .sheet {
+    --elven-color-bg: var(--elven-color-paper);
+    --elven-color-surface: var(--elven-color-paper);
+    --elven-color-border: var(--elven-color-vellum-shade);
+    --elven-color-neutral-subtle: var(--elven-color-vellum-light);
     --elven-color-text: var(--elven-color-vellum-ink);
     --elven-color-text-muted: var(--elven-color-vellum-ink);
+    --elven-color-accent-text: var(--elven-color-rubric);
+    --elven-color-danger-text: var(--elven-color-rubric);
+    --elven-color-focus: var(--elven-color-vellum-ink);
+    color-scheme: light;
     border-color: transparent;
     border-radius: 0;
     background: none;
@@ -210,8 +220,16 @@
       clip-path: polygon(51% 0, 100% 0, 100% 100%, 49% 100%, 53% 87%, 47% 73%, 54% 58%, 46% 44%, 55% 29%, 47% 14%);
     }
 
+    /*
+     * While the envelope is shut, nothing of a framed card may show past it:
+     * its seal, bow or twine reach over the sheet's edge. The clip widens once
+     * the envelope starts to fall away, and closes again at once.
+     */
     .card[data-reveal='envelope'] .sheet {
-      transition: transform calc(var(--_t) * 1.25) var(--elven-ease-dissolve);
+      clip-path: inset(var(--_inset));
+      transition:
+        transform calc(var(--_t) * 1.25) var(--elven-ease-dissolve),
+        clip-path 0s;
     }
 
     /*
@@ -249,8 +267,9 @@
     }
 
     .card[data-reveal='envelope']:is(:hover, :focus-within) .sheet {
+      clip-path: inset(-50%);
       transform: scale(1.02);
-      transition-delay: calc(var(--_t) * 1.5);
+      transition-delay: calc(var(--_t) * 1.5), calc(var(--_t) * 1.6);
     }
   }
 }

@@ -175,15 +175,17 @@
     opacity: 0.6;
   }
 
+  /* Centred with auto margins, not a translate, so the lozenges stay centred in right-to-left text. */
   .gilt:not(.giltInner)::before,
   .gilt:not(.giltInner)::after {
     content: '';
     position: absolute;
-    inset-inline-start: 50%;
+    inset-inline: 0;
+    margin-inline: auto;
     inline-size: calc(var(--_w) * 7);
     block-size: calc(var(--_w) * 7);
     background-color: var(--_g);
-    transform: translate(-50%, -50%) rotate(45deg);
+    transform: translateY(-50%) rotate(45deg);
   }
 
   .gilt::before {
@@ -326,6 +328,23 @@
     transform: scale(-1);
   }
 
+  /* The corners are drawn for the top left; in right-to-left text the start corners are on the right. */
+  :global([dir='rtl']) .topStart {
+    transform: scaleX(-1);
+  }
+
+  :global([dir='rtl']) .topEnd {
+    transform: none;
+  }
+
+  :global([dir='rtl']) .bottomStart {
+    transform: scale(-1);
+  }
+
+  :global([dir='rtl']) .bottomEnd {
+    transform: scaleY(-1);
+  }
+
   .rubricLines {
     position: absolute;
     z-index: 2;
@@ -368,7 +387,8 @@
   .baroque {
     position: absolute;
     z-index: 2;
-    inset-inline-start: 50%;
+    inset-inline: 0;
+    margin-inline: auto;
     inline-size: min(100%, 15rem);
     block-size: 2.75rem;
     overflow: visible;
@@ -377,12 +397,10 @@
 
   .baroqueTop {
     inset-block-start: var(--elven-space-1);
-    transform: translateX(-50%);
   }
 
   .baroqueBottom {
     inset-block-end: var(--elven-space-1);
-    transform: translateX(-50%);
   }
 
   /* Each stroke of the ornament is a height: white stands highest. */

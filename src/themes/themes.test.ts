@@ -74,6 +74,8 @@ const PAIRS: Array<[foreground: string, background: string, minimum: number]> = 
   ['--elven-color-vellum-ink', '--elven-color-paper', TEXT],
   ['--elven-color-vellum-ink', '--elven-color-paper-kraft', TEXT],
   ['--elven-color-rubric', '--elven-color-paper', TEXT],
+  ['--elven-color-rubric', '--elven-color-paper-kraft', TEXT],
+  ['--elven-color-rubric', '--elven-color-vellum-light', TEXT],
   ['--elven-color-on-wax', '--elven-color-wax', TEXT],
   ['--elven-color-icon-accent', '--elven-color-bg', UI],
   ['--elven-color-icon-accent', '--elven-color-surface', UI],

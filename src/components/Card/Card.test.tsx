@@ -60,6 +60,17 @@ describe('Card', () => {
     expect(card.style.getPropertyValue('--_envelope-paper')).not.toBe('')
   })
 
+  it.each(['twine', 'seal', 'rubric'] as const)('keeps its ids unique when a %s card is also sealed', (frame) => {
+    const { container } = render(
+      <Card frame={frame} reveal="envelope">
+        {content}
+      </Card>,
+    )
+    const ids = [...container.querySelectorAll('[id]')].map((element) => element.id)
+    expect(ids.length).toBeGreaterThan(0)
+    expect(new Set(ids).size).toBe(ids.length)
+  })
+
   it('gives each sealed card its own filters', () => {
     const { container } = render(
       <>
