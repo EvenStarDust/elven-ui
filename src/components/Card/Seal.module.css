@@ -1,0 +1,24 @@
+@layer elven.components {
+  .seal {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+    filter: drop-shadow(0.1rem 0.15rem 0.12rem rgb(0 0 0 / 0.5));
+  }
+
+  /* A frame can recolor its seal through --_wax, like the green seal on the twine. */
+  .wax {
+    flood-color: var(--_wax, var(--elven-color-wax));
+  }
+
+  .gleam {
+    lighting-color: var(--_wax-gleam, var(--elven-color-on-wax));
+  }
+
+  /* Old water and foxing stains: a warm brown, never grey. */
+  .stain {
+    flood-color: var(--elven-color-vellum-shade);
+    flood-opacity: 0.6;
+  }
+}

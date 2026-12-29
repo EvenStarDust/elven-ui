@@ -183,6 +183,33 @@ counts and categories.
 Let the label say what it means on its own: the color only reinforces it.
 `--elven-ornament-width: 0` removes the gilt edge and the stitching.
 
+## Card
+
+A sheet that groups related content: plain, or made of old paper.
+
+```tsx
+<Card>…</Card>
+<Card frame="scroll">…</Card>
+<Card reveal="envelope">…</Card>
+```
+
+| Prop     | Values                                                                                              | Default |
+| -------- | --------------------------------------------------------------------------------------------------- | ------- |
+| `frame`  | `plain` `twine` `bow` `gilt` `layered` `lace` `seal` `rubric` `scorched` `baroque` `scroll`         | `plain` |
+| `reveal` | `none` `envelope`                                                                                   | `none`  |
+
+The paper frames look the same in every theme, since old paper is old paper;
+text on them takes the vellum ink, and their seals, ink and gilt come from the
+theme. Each frame keeps room in its padding for its ornaments.
+
+With `reveal="envelope"` the card arrives in an old envelope closed with a wax
+seal. When it is hovered or focused, the seal cracks, the flap opens and the
+envelope falls away. The card takes keyboard focus so it can be opened
+without a mouse; pass `tabIndex={-1}` if something inside it is already
+focusable. The envelope and the paper are decoration only: the content is
+always read out, and in forced-colors mode the card is a plain bordered
+sheet. On touch screens a sealed card is simply open.
+
 ## Stack
 
 Lays out its children in a column or a row, spaced by a step of the spacing
