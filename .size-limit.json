@@ -2,6 +2,7 @@
   { "name": "One icon", "path": "dist/index.js", "import": "{ EvenstarIcon }", "limit": "1 kB" },
   { "name": "Badge", "path": "dist/index.js", "import": "{ Badge }", "limit": "0.5 kB" },
   { "name": "Card", "path": "dist/index.js", "import": "{ Card }", "limit": "4.5 kB" },
+  { "name": "Toggle", "path": "dist/index.js", "import": "{ Toggle }", "limit": "0.75 kB" },
   { "name": "Stack", "path": "dist/index.js", "import": "{ Stack }", "limit": "1.75 kB" },
   { "name": "Input", "path": "dist/index.js", "import": "{ Input }", "limit": "2.5 kB" },
   { "name": "Button", "path": "dist/index.js", "import": "{ Button }", "limit": "6.5 kB" },
@@ -20,5 +21,5 @@
     "limit": "18.5 kB"
   },
   { "name": "Everything (JS)", "path": "dist/index.js", "import": "*", "limit": "46 kB" },
-  { "name": "styles.css", "path": "dist/elven-ui.css", "rolldown": false, "limit": "14.5 kB" }
+  { "name": "styles.css", "path": "dist/elven-ui.css", "rolldown": false, "limit": "14.75 kB" }
 ]
