@@ -169,6 +169,11 @@
       color: HighlightText;
     }
 
+    /* forced-color-adjust: none above also stops the outline being forced, so name a system color. */
+    .toggle:focus-visible {
+      outline-color: CanvasText;
+    }
+
     .ribbon,
     .toggle[data-indicator='glow']::before {
       display: none;
