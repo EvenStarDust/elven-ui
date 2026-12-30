@@ -3,6 +3,7 @@
     /* Private custom properties: sizes set the geometry, states the colors. */
     --_padding: var(--elven-space-5);
     --_edge: var(--elven-color-ornament);
+    --_edge-width: calc(var(--elven-ornament-width) * 1.5);
     --_fill: transparent;
     --_ribbon-width: 0.75em;
     --_ribbon-drop: 1.5em;
@@ -16,7 +17,7 @@
     padding-inline: var(--_padding);
     border: 0;
     border-radius: var(--elven-radius-sm);
-    box-shadow: inset 0 0 0 calc(var(--elven-ornament-width) * 1.5) var(--_edge);
+    box-shadow: inset 0 0 0 var(--_edge-width) var(--_edge);
     background-color: var(--_fill);
     color: var(--elven-color-accent-text);
 
@@ -71,7 +72,14 @@
     inset-inline-end: calc(var(--_padding) * 0.6);
     inline-size: var(--_ribbon-width);
     block-size: 0;
-    background: linear-gradient(90deg, var(--elven-color-wax), var(--elven-color-wax-light) 45%, var(--elven-color-wax));
+    /* Mostly the light wax, which keeps 3:1 against every theme's background; the dark wax only shades the folds. */
+    background: linear-gradient(
+      90deg,
+      var(--elven-color-wax),
+      var(--elven-color-wax-light) 25%,
+      var(--elven-color-wax-light) 75%,
+      var(--elven-color-wax)
+    );
     clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
     pointer-events: none;
     transition: block-size var(--elven-duration-base) var(--elven-ease-dissolve);
@@ -101,6 +109,11 @@
     opacity: 0;
     transition: opacity var(--elven-duration-slow) var(--elven-ease-dissolve);
     pointer-events: none;
+  }
+
+  /* The light alone is too faint to show the state, so the gilt edge thickens too and carries the 3:1 contrast. */
+  .toggle[data-indicator='glow'][data-state='on'] {
+    --_edge-width: calc(var(--elven-ornament-width) * 3);
   }
 
   .toggle[data-indicator='glow'][data-state='on']::before {

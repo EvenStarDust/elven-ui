@@ -81,6 +81,12 @@ const PAIRS: Array<[foreground: string, background: string, minimum: number]> = 
   ['--elven-color-icon-accent', '--elven-color-surface', UI],
   ['--elven-color-focus', '--elven-color-bg', UI],
   ['--elven-color-focus', '--elven-color-surface', UI],
+  // Toggle's pressed state: the ribbon, and the thick gilt edge of the candlelight toggle.
+  ['--elven-color-wax-light', '--elven-color-bg', UI],
+  ['--elven-color-wax-light', '--elven-color-surface', UI],
+  ['--elven-color-wax-light', '--elven-color-accent-subtle', UI],
+  ['--elven-color-ornament-shade', '--elven-color-bg', UI],
+  ['--elven-color-ornament-shade', '--elven-color-surface', UI],
 ]
 
 const themes = new Map(THEMES.map((name) => [name, parseDeclarations(readCss(`./${name}.css`))]))
