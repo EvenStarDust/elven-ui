@@ -210,6 +210,32 @@ focusable. The envelope and the paper are decoration only: the content is
 always read out, and in forced-colors mode the card is a plain bordered
 sheet. On touch screens a sealed card is simply open.
 
+## Toggle
+
+A button that stays pressed until it is pressed again, such as Bold in a
+toolbar. When pressed, a red bookmark ribbon drops from its top edge, or, with
+`indicator="glow"`, the button is lit from below by soft candlelight that
+fades when it is released.
+
+```tsx
+<Toggle>Keep</Toggle>
+<Toggle pressed={bold} onPressedChange={setBold}>Bold</Toggle>
+```
+
+| Prop              | Values                         | Default |
+| ----------------- | ------------------------------ | ------- |
+| `pressed`         | `boolean` (controlled)         |         |
+| `defaultPressed`  | `boolean` (uncontrolled)       | `false` |
+| `onPressedChange` | `(pressed: boolean) => void`   |         |
+| `indicator`       | `ribbon` `glow`                | `ribbon` |
+| `size`            | `sm` `md` `lg`                 | `md`    |
+
+It is a native `<button>` with `aria-pressed`, so Space and Enter toggle it
+and assistive technology reads its state. Keep the label the same in both
+states. Calling `event.preventDefault()` in `onClick` keeps it as it is. In
+forced-colors mode the pressed state is the system highlight. The
+candlelight stops flickering when reduced motion is preferred.
+
 ## Stack
 
 Lays out its children in a column or a row, spaced by a step of the spacing
