@@ -236,6 +236,39 @@ states. Calling `event.preventDefault()` in `onClick` keeps it as it is. In
 forced-colors mode the pressed state is the system highlight. The
 candlelight stops flickering when reduced motion is preferred.
 
+## Switch
+
+A setting that is on or off and takes effect at once, such as "Show hidden
+paths". Turned on, a candle flame catches on the wick and slowly grows;
+turned off, it goes out with a wisp of smoke.
+
+```tsx
+<Switch>Lamplight</Switch>
+<Switch checked={lit} onCheckedChange={setLit} variant="lantern">
+  Porch lantern
+</Switch>
+```
+
+| Prop              | Values                                  | Default |
+| ----------------- | --------------------------------------- | ------- |
+| `checked`         | `boolean` (controlled)                  |         |
+| `defaultChecked`  | `boolean` (uncontrolled)                | `false` |
+| `onCheckedChange` | `(checked: boolean) => void`            |         |
+| `variant`         | `flame` `taper` `lamppost` `lantern`    | `flame` |
+
+`flame` is a track that fills with warm light, with a flame for its thumb.
+`taper` is a tall candle in a candlestick, `lamppost` an iron lamp post with
+two lanterns and `lantern` a lantern on a wall bracket; these three are taller
+than a line of text.
+
+It is a native `<button>` with `role="switch"` and `aria-checked`, so Space
+and Enter turn it on and off and assistive technology reads its state. Its
+label is its children, or `aria-label` when it has none. Calling
+`event.preventDefault()` in `onClick` keeps it as it is. The drawings are
+decoration only. A lit flame has a red rim that keeps 3:1 contrast in every
+theme, and in forced-colors mode it is the system highlight. When reduced
+motion is preferred, the flame lights at once and does not flicker.
+
 ## Stack
 
 Lays out its children in a column or a row, spaced by a step of the spacing
