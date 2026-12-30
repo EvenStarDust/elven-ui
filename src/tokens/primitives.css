@@ -62,6 +62,13 @@
     --elven-oxblood-950: #2a0e0b;
     --elven-moss-950: #131f10;
 
+    /* A candle flame, from its white heart to its red rim, with the blue at its root */
+    --elven-flame-50: #fffbea;
+    --elven-flame-200: #ffd27a;
+    --elven-flame-400: #f0a13a;
+    --elven-flame-700: #b8461f;
+    --elven-flame-root-400: #5f86c4;
+
     /* Verdigris, the green patina of old copper, for focus rings */
     --elven-verdigris-300: #82bdb5;
     --elven-verdigris-700: #2e6b66;

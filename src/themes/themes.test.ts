@@ -87,6 +87,10 @@ const PAIRS: Array<[foreground: string, background: string, minimum: number]> = 
   ['--elven-color-wax-light', '--elven-color-accent-subtle', UI],
   ['--elven-color-ornament-shade', '--elven-color-bg', UI],
   ['--elven-color-ornament-shade', '--elven-color-surface', UI],
+  // Switch: the flame's rim shows that a candle or lantern is lit, on the page and on lit lantern glass.
+  ['--elven-color-flame-rim', '--elven-color-bg', UI],
+  ['--elven-color-flame-rim', '--elven-color-surface', UI],
+  ['--elven-color-flame-rim', '--elven-color-flame-light', UI],
 ]
 
 const themes = new Map(THEMES.map((name) => [name, parseDeclarations(readCss(`./${name}.css`))]))
