@@ -33,7 +33,7 @@ export type { StackAlign, StackDirection, StackGap, StackJustify, StackProps } f
 export { TimePicker } from './components/TimePicker'
 export type { TimePickerLabels, TimePickerProps } from './components/TimePicker'
 export { Toggle } from './components/Toggle'
-export type { ToggleProps, ToggleSize } from './components/Toggle'
+export type { ToggleIndicator, ToggleProps, ToggleSize } from './components/Toggle'
 export { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from './components/Tooltip'
 export type { TooltipContentProps, TooltipProps, TooltipProviderProps, TooltipFrame, TooltipTriggerProps, TooltipVariant } from './components/Tooltip'
 export type { IconProps } from './icons'
