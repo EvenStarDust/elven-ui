@@ -140,6 +140,34 @@ export const Disabled: Story = {
   ),
 }
 
+/** Right to left: the value and the red thread start on the right, and the chevron sits on the left. */
+export const RightToLeft: Story = {
+  args: { label: 'Realm', defaultValue: 'lothlorien' },
+  decorators: [
+    (Story) => (
+      <div dir="rtl">
+        <Story />
+      </div>
+    ),
+  ],
+}
+
+/** An option longer than the screen is wide wraps onto a second line. */
+export const LongOption: Story = {
+  args: {
+    label: 'Lodging',
+    placeholder: 'Choose a lodging',
+    children: (
+      <>
+        <SelectItem value="prancing-pony">The Prancing Pony</SelectItem>
+        <SelectItem value="last-homely-house">
+          The Last Homely House East of the Sea, in the hidden valley of Imladris beneath the Misty Mountains
+        </SelectItem>
+      </>
+    ),
+  },
+}
+
 /** The parent holds the value. */
 export const Controlled: Story = {
   render: function Controlled(args) {

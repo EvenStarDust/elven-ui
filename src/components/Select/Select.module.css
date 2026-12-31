@@ -1,7 +1,6 @@
 @layer elven.components {
   /* The field mirrors Input's line and box frames, so a select sits in a form beside inputs unnoticed. */
   .field {
-    --_line: calc(var(--elven-ornament-width) * 1.5);
     --_height: var(--elven-size-control-md);
     --_font-size: var(--elven-font-size-md);
     --_glint: linear-gradient(90deg, transparent, var(--elven-color-ornament-highlight), transparent);
@@ -57,8 +56,17 @@
     outline: none;
   }
 
+  /*
+   * The field's boundary is a 1px hairline that always stays; the ornament
+   * width only thickens it, with a shadow. Kept apart because
+   * `--elven-ornament-width: 0` makes any calc with it invalid, which would
+   * take the whole border with it.
+   */
   .field[data-frame='line'] .control {
-    border-block-end: var(--_line) solid var(--elven-color-text-muted);
+    --_rule: var(--elven-color-text-muted);
+
+    border-block-end: 1px solid var(--_rule);
+    box-shadow: 0 calc(var(--elven-ornament-width) * 0.5) 0 var(--_rule);
   }
 
   /* As on Input: on focus, and while the banner is open, a gilt line is drawn over the ruled one. */
@@ -66,8 +74,9 @@
     content: '';
     position: absolute;
     inset-inline: 0;
-    inset-block-end: calc(var(--_line) * -1);
-    block-size: calc(var(--_line) + 0.5px);
+    inset-block-end: -1px;
+    /* Covers the hairline and its thickening. */
+    block-size: 2px;
     background: var(--_glint) var(--_glint-start) / 40% 100% no-repeat;
     background-color: var(--elven-color-icon-accent);
     scale: 0 1;
@@ -88,24 +97,32 @@
       background-position var(--_glint-travel) var(--elven-ease-dissolve);
   }
 
+  /* The same split in the box: a 1px border that stays, and a ring of the ornament width around it. */
   .field[data-frame='box'] .control {
+    --_edge: var(--elven-color-text-muted);
+
     padding-inline: var(--elven-space-3);
-    border: var(--_line) solid transparent;
+    border: 1px solid transparent;
     border-radius: var(--elven-radius-xl);
     background:
       linear-gradient(var(--elven-color-surface), var(--elven-color-surface)) padding-box,
       var(--_glint) var(--_glint-start) / 40% 100% no-repeat border-box;
-    background-color: var(--elven-color-text-muted);
-    transition: background-color var(--elven-duration-base) var(--elven-ease-dissolve);
+    background-color: var(--_edge);
+    box-shadow: 0 0 0 calc(var(--elven-ornament-width) * 0.5) var(--_edge);
+    transition:
+      background-color var(--elven-duration-base) var(--elven-ease-dissolve),
+      box-shadow var(--elven-duration-base) var(--elven-ease-dissolve);
   }
 
   .field[data-frame='box'] .control:is(:focus-visible, [data-state='open']) {
-    background-color: var(--elven-color-icon-accent);
+    --_edge: var(--elven-color-icon-accent);
+
     background-position:
       0 0,
       var(--_glint-end);
     transition:
       background-color var(--elven-duration-base) var(--elven-ease-dissolve),
+      box-shadow var(--elven-duration-base) var(--elven-ease-dissolve),
       background-position var(--_glint-travel) var(--elven-ease-dissolve);
   }
 
@@ -159,12 +176,15 @@
   }
 
   .field[data-invalid][data-frame='line'] .control {
-    border-block-end-color: var(--elven-color-danger);
+    --_rule: var(--elven-color-danger);
   }
 
-  .field[data-invalid][data-frame='line'] .control::after,
-  .field[data-invalid][data-frame='box'] .control {
+  .field[data-invalid][data-frame='line'] .control::after {
     background-color: var(--elven-color-danger);
+  }
+
+  .field[data-invalid][data-frame='box'] .control {
+    --_edge: var(--elven-color-danger);
   }
 
   .field[data-disabled] {
@@ -194,6 +214,8 @@
     /* It carries a theme attribute for its variables, which would otherwise paint the theme's background. */
     background-color: transparent;
     min-inline-size: var(--radix-select-trigger-width);
+    /* Never wider than the room beside the field: long options wrap instead of running off the screen. */
+    max-inline-size: var(--radix-select-content-available-width);
     max-block-size: var(--radix-select-content-available-height);
     color: var(--elven-color-vellum-ink);
     font-family: var(--elven-font-display);
@@ -294,7 +316,7 @@
     padding-inline: var(--elven-space-4) var(--elven-space-5);
     font-size: var(--_font-size);
     line-height: var(--elven-line-height-normal);
-    white-space: nowrap;
+    overflow-wrap: anywhere;
     cursor: pointer;
     outline: none;
     user-select: none;
@@ -347,6 +369,10 @@
   @media (forced-colors: active) {
     .field[data-frame='line'] .control {
       border-block-end-color: ButtonText;
+    }
+
+    .field[data-frame] .control {
+      box-shadow: none;
     }
 
     .field[data-frame='box'] .control {

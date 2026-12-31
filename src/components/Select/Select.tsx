@@ -1,6 +1,6 @@
 'use client'
 
-import { forwardRef, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { forwardRef, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import * as RadixSelect from '@radix-ui/react-select'
 import { clsx } from 'clsx'
 import { ChevronDownIcon, ChevronUpIcon, ErrorIcon } from '../../icons'
@@ -55,7 +55,7 @@ export interface SelectProps {
   form?: string
   /** Hint for the browser's autofill. */
   autoComplete?: string
-  /** Reading direction. Read from the nearest `dir` attribute when left out. */
+  /** Reading direction. Taken from the field's own direction, as set by `dir` on an ancestor, when left out. */
   dir?: 'ltr' | 'rtl'
   /** The id of the field's button. Generated when left out. */
   id?: string
@@ -94,6 +94,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
     'aria-describedby': describedBy,
     onOpenChange,
     disabled,
+    dir,
     ...root
   },
   ref,
@@ -107,8 +108,21 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
   // The banner is rendered at the end of <body>, outside any themed ancestor, so it takes the field's theme along.
   const fieldRef = useRef<HTMLDivElement>(null)
   const [theme, setTheme] = useState<string>()
+  // Radix only knows a direction passed to it and otherwise draws left to right, so the field's own is read here.
+  const [ownDir, setOwnDir] = useState<'ltr' | 'rtl'>()
+  const readDir = () => {
+    const field = fieldRef.current
+    if (field) setOwnDir(getComputedStyle(field).direction === 'rtl' ? 'rtl' : 'ltr')
+  }
+  useEffect(() => {
+    if (!dir) readDir()
+  }, [dir])
+
   const change = (next: boolean) => {
-    if (next) setTheme(fieldRef.current?.closest('[data-elven-theme]')?.getAttribute('data-elven-theme') ?? undefined)
+    if (next) {
+      setTheme(fieldRef.current?.closest('[data-elven-theme]')?.getAttribute('data-elven-theme') ?? undefined)
+      if (!dir) readDir()
+    }
     onOpenChange?.(next)
   }
 
@@ -127,7 +141,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
           {label}
         </label>
       )}
-      <RadixSelect.Root {...root} disabled={disabled} onOpenChange={change}>
+      <RadixSelect.Root {...root} dir={dir ?? ownDir} disabled={disabled} onOpenChange={change}>
         <RadixSelect.Trigger
           ref={ref}
           id={triggerId}

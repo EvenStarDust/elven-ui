@@ -203,6 +203,30 @@ describe('Select', () => {
     expect(data.get('realm')).toBe('mirkwood')
   })
 
+  it('takes its reading direction from the page when none is given', async () => {
+    const user = userEvent.setup()
+    render(
+      <div dir="rtl">
+        <Select label="Realm">{realms}</Select>
+      </div>,
+    )
+    const field = screen.getByRole('combobox', { name: 'Realm' })
+    expect(field).toHaveAttribute('dir', 'rtl')
+    await user.click(field)
+    expect(screen.getByRole('listbox').closest('[dir]')).toHaveAttribute('dir', 'rtl')
+  })
+
+  it('keeps a direction it is given', () => {
+    render(
+      <div dir="rtl">
+        <Select label="Realm" dir="ltr">
+          {realms}
+        </Select>
+      </div>,
+    )
+    expect(screen.getByRole('combobox', { name: 'Realm' })).toHaveAttribute('dir', 'ltr')
+  })
+
   it('forwards the ref to the field button and puts className on the wrapper', () => {
     const ref = createRef<HTMLButtonElement>()
     const { container } = render(
