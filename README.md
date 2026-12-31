@@ -105,6 +105,52 @@ Page Down between months. Everything is English by default; pass `locale` and
 `labels` together to localise. For the manuscript look, load Uncial Antiqua
 and IM Fell English alongside Cormorant Garamond.
 
+## Select
+
+A field that opens a linen banner of options. The banner drops from a wooden
+rod with gilt knobs and is cut into a swallowtail; the chosen option is marked
+with a red thread.
+
+```tsx
+<Select label="Realm" placeholder="Choose a realm" defaultValue="rivendell">
+  <SelectItem value="rivendell">Rivendell</SelectItem>
+  <SelectItem value="lothlorien">Lothlórien</SelectItem>
+  <SelectItem value="moria" disabled>Khazad-dûm</SelectItem>
+</Select>
+
+<Select label="Dwelling" frame="box" name="dwelling">
+  <SelectGroup label="Elves">
+    <SelectItem value="rivendell">Rivendell</SelectItem>
+  </SelectGroup>
+  <SelectSeparator />
+  <SelectGroup label="Dwarves">
+    <SelectItem value="erebor">Erebor</SelectItem>
+  </SelectGroup>
+</Select>
+```
+
+| Prop            | Values                            | Default |
+| --------------- | --------------------------------- | ------- |
+| `value`         | `string` (controlled)             |         |
+| `defaultValue`  | `string` (uncontrolled)           |         |
+| `onValueChange` | `(value: string) => void`         |         |
+| `size`          | `sm` `md` `lg`                    | `md`    |
+| `frame`         | `line` `box`                      | `line`  |
+
+The field takes `label`, `hint`, `error` and `placeholder`, and its two frames
+match `Input`'s, so the two sit side by side in a form. `open`, `defaultOpen`
+and `onOpenChange` control the banner. With `name` the value is submitted with
+forms. `className` and `style` go on the wrapper, the ref on the field's
+button.
+
+It is built on Radix Select, so it keeps the native select's keyboard use:
+Enter, Space or the arrow keys open it, the arrows move between options,
+typing jumps to an option, and Escape closes it without a change. A long list
+stops at the edge of the screen and scrolls, with an arrow at either end. Ink
+on the linen and the red thread keep AA contrast in every theme; in
+forced-colors mode the highlighted option takes the system highlight. When
+reduced motion is preferred, the banner appears without unfurling.
+
 ## Dialog
 
 A modal shaped as a gilt-engraved door. The dialog has no box of its own: it

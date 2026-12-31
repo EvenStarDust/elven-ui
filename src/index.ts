@@ -28,6 +28,15 @@ export type {
 } from './components/Dialog'
 export { Input } from './components/Input'
 export type { InputFrame, InputLabelPlacement, InputProps, InputSize } from './components/Input'
+export { Select, SelectGroup, SelectItem, SelectSeparator } from './components/Select'
+export type {
+  SelectFrame,
+  SelectGroupProps,
+  SelectItemProps,
+  SelectProps,
+  SelectSeparatorProps,
+  SelectSize,
+} from './components/Select'
 export { Stack } from './components/Stack'
 export type { StackAlign, StackDirection, StackGap, StackJustify, StackProps } from './components/Stack'
 export { Switch } from './components/Switch'

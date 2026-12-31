@@ -1,0 +1,419 @@
+@layer elven.components {
+  /* The field mirrors Input's line and box frames, so a select sits in a form beside inputs unnoticed. */
+  .field {
+    --_height: var(--elven-size-control-md);
+    --_font-size: var(--elven-font-size-md);
+    --_glint: linear-gradient(90deg, transparent, var(--elven-color-ornament-highlight), transparent);
+    --_glint-start: -67% 0;
+    --_glint-end: 167% 0;
+    --_glint-travel: calc(var(--elven-duration-slow) * 2.5);
+
+    display: grid;
+    align-content: start;
+    gap: var(--elven-space-1);
+    color: var(--elven-color-text);
+  }
+
+  .field[data-size='sm'] {
+    --_height: var(--elven-size-control-sm);
+    --_font-size: var(--elven-font-size-sm);
+  }
+
+  .field[data-size='lg'] {
+    --_height: var(--elven-size-control-lg);
+    --_font-size: var(--elven-font-size-lg);
+  }
+
+  .label {
+    justify-self: start;
+    font-family: var(--elven-font-display);
+    font-size: var(--elven-font-size-lg);
+    font-weight: var(--elven-font-weight-semibold);
+    font-variant-caps: all-small-caps;
+    letter-spacing: var(--elven-letter-spacing-caps);
+    line-height: var(--elven-line-height-tight);
+  }
+
+  .control {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--elven-space-2);
+    inline-size: 100%;
+    min-block-size: var(--_height);
+    padding-block: 0;
+    padding-inline: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font-family: var(--elven-font-body);
+    font-size: var(--_font-size);
+    line-height: var(--elven-line-height-normal);
+    text-align: start;
+    cursor: pointer;
+    /* The gilt line, or the gilt frame, is the focus indicator. */
+    outline: none;
+  }
+
+  /*
+   * The field's boundary is a 1px hairline that always stays; the ornament
+   * width only thickens it, with a shadow. Kept apart because
+   * `--elven-ornament-width: 0` makes any calc with it invalid, which would
+   * take the whole border with it.
+   */
+  .field[data-frame='line'] .control {
+    --_rule: var(--elven-color-text-muted);
+
+    border-block-end: 1px solid var(--_rule);
+    box-shadow: 0 calc(var(--elven-ornament-width) * 0.5) 0 var(--_rule);
+  }
+
+  /* As on Input: on focus, and while the banner is open, a gilt line is drawn over the ruled one. */
+  .field[data-frame='line'] .control::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: -1px;
+    /* Covers the hairline and its thickening. */
+    block-size: 2px;
+    background: var(--_glint) var(--_glint-start) / 40% 100% no-repeat;
+    background-color: var(--elven-color-icon-accent);
+    scale: 0 1;
+    transform-origin: 0 50%;
+    transition: scale var(--elven-duration-slow) var(--elven-ease-dissolve);
+    pointer-events: none;
+  }
+
+  :global([dir='rtl']) .field[data-frame='line'] .control::after {
+    transform-origin: 100% 50%;
+  }
+
+  .field[data-frame='line'] .control:is(:focus-visible, [data-state='open'])::after {
+    scale: 1 1;
+    background-position: var(--_glint-end);
+    transition:
+      scale var(--elven-duration-slow) var(--elven-ease-dissolve),
+      background-position var(--_glint-travel) var(--elven-ease-dissolve);
+  }
+
+  /* The same split in the box: a 1px border that stays, and a ring of the ornament width around it. */
+  .field[data-frame='box'] .control {
+    --_edge: var(--elven-color-text-muted);
+
+    padding-inline: var(--elven-space-3);
+    border: 1px solid transparent;
+    border-radius: var(--elven-radius-xl);
+    background:
+      linear-gradient(var(--elven-color-surface), var(--elven-color-surface)) padding-box,
+      var(--_glint) var(--_glint-start) / 40% 100% no-repeat border-box;
+    background-color: var(--_edge);
+    box-shadow: 0 0 0 calc(var(--elven-ornament-width) * 0.5) var(--_edge);
+    transition:
+      background-color var(--elven-duration-base) var(--elven-ease-dissolve),
+      box-shadow var(--elven-duration-base) var(--elven-ease-dissolve);
+  }
+
+  .field[data-frame='box'] .control:is(:focus-visible, [data-state='open']) {
+    --_edge: var(--elven-color-icon-accent);
+
+    background-position:
+      0 0,
+      var(--_glint-end);
+    transition:
+      background-color var(--elven-duration-base) var(--elven-ease-dissolve),
+      box-shadow var(--elven-duration-base) var(--elven-ease-dissolve),
+      background-position var(--_glint-travel) var(--elven-ease-dissolve);
+  }
+
+  .value {
+    flex: 1;
+    min-inline-size: 0;
+    padding: var(--elven-space-1);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .control[data-placeholder] .value {
+    color: var(--elven-color-text-muted);
+  }
+
+  .icon {
+    display: inline-flex;
+    flex: none;
+    color: var(--elven-color-text-muted);
+    font-size: calc(var(--_font-size) * 1.25);
+    transition: rotate var(--elven-duration-base) var(--elven-ease-dissolve);
+  }
+
+  .control[data-state='open'] .icon {
+    rotate: 180deg;
+  }
+
+  .hint,
+  .error {
+    margin: 0;
+    line-height: var(--elven-line-height-normal);
+  }
+
+  .hint {
+    font-family: var(--elven-font-display);
+    font-size: var(--elven-font-size-md);
+    font-style: italic;
+    color: var(--elven-color-text-muted);
+  }
+
+  .error {
+    --elven-icon-accent: currentColor;
+
+    display: flex;
+    align-items: center;
+    gap: var(--elven-space-1);
+    font-family: var(--elven-font-body);
+    font-size: var(--elven-font-size-sm);
+    color: var(--elven-color-danger);
+  }
+
+  .field[data-invalid][data-frame='line'] .control {
+    --_rule: var(--elven-color-danger);
+  }
+
+  .field[data-invalid][data-frame='line'] .control::after {
+    background-color: var(--elven-color-danger);
+  }
+
+  .field[data-invalid][data-frame='box'] .control {
+    --_edge: var(--elven-color-danger);
+  }
+
+  .field[data-disabled] {
+    opacity: 0.5;
+  }
+
+  .field[data-disabled] .control {
+    cursor: not-allowed;
+  }
+
+  /*
+   * The banner: a wooden rod with a linen cloth hanging from it, its lower
+   * edge cut into a swallowtail. The rod is a little wider than the cloth, as
+   * a pole is wider than the flag on it.
+   */
+  .banner {
+    --_tail: 1.25rem;
+    --_rod: 0.4375rem;
+    --_hang: 0.5rem;
+    --_unfurl: calc(var(--elven-duration-slow) * 1.5);
+    --_font-size: var(--elven-font-size-md);
+
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    /* It carries a theme attribute for its variables, which would otherwise paint the theme's background. */
+    background-color: transparent;
+    min-inline-size: var(--radix-select-trigger-width);
+    /* Never wider than the room beside the field: long options wrap instead of running off the screen. */
+    max-inline-size: var(--radix-select-content-available-width);
+    max-block-size: var(--radix-select-content-available-height);
+    color: var(--elven-color-vellum-ink);
+    font-family: var(--elven-font-display);
+    filter: drop-shadow(0 10px 12px rgb(0 0 0 / 0.35));
+    transform-origin: var(--radix-select-content-transform-origin);
+  }
+
+  .banner[data-size='sm'] {
+    --_font-size: var(--elven-font-size-sm);
+  }
+
+  .banner[data-size='lg'] {
+    --_font-size: var(--elven-font-size-lg);
+  }
+
+  /* The rod, with a gilt knob at each end. */
+  .rod {
+    position: relative;
+    z-index: 1;
+    flex: none;
+    block-size: var(--_rod);
+    border-radius: calc(var(--_rod) / 2);
+    background: linear-gradient(180deg, var(--elven-color-bark-light), var(--elven-color-bark) 70%);
+  }
+
+  .rod::before,
+  .rod::after {
+    content: '';
+    position: absolute;
+    inset-block: calc(var(--_rod) * -0.35);
+    inline-size: calc(var(--_rod) * 1.7);
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 35% 35%,
+      var(--elven-color-ornament-highlight),
+      var(--elven-color-ornament) 55%,
+      var(--elven-color-ornament-shade)
+    );
+  }
+
+  .rod::before {
+    inset-inline-start: calc(var(--_rod) * -0.6);
+  }
+
+  .rod::after {
+    inset-inline-end: calc(var(--_rod) * -0.6);
+  }
+
+  /*
+   * The cloth hangs a little inside the rod's ends. Its swallowtail is cut
+   * with clip-path, and the room for the notch is left as padding, so no
+   * option ever sits in the cut. The ornament color hems the edges.
+   */
+  .cloth {
+    display: flex;
+    flex-direction: column;
+    min-block-size: 0;
+    margin-inline: var(--_hang);
+    margin-block-start: calc(var(--_rod) * -0.5);
+    padding-block: calc(var(--_rod) * 0.5 + var(--elven-space-1)) calc(var(--_tail) + var(--elven-space-1));
+    background:
+      linear-gradient(90deg, var(--elven-color-ornament) var(--_line-hem), transparent var(--_line-hem)) no-repeat,
+      linear-gradient(270deg, var(--elven-color-ornament) var(--_line-hem), transparent var(--_line-hem)) no-repeat,
+      var(--elven-color-vellum);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - var(--_tail)), 0 100%);
+    animation: banner-unfurl var(--_unfurl) var(--elven-ease-dissolve);
+    --_line-hem: var(--elven-ornament-width);
+  }
+
+  /* The cloth drops from the rod, its tail following the hem down. */
+  @keyframes banner-unfurl {
+    from {
+      clip-path: polygon(0 0, 100% 0, 100% 0, 50% 0, 0 0);
+    }
+
+    to {
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - var(--_tail)), 0 100%);
+    }
+  }
+
+  .viewport {
+    /* Radix sizes the viewport and hides its scrollbar; the scroll buttons stand in for it. */
+    padding-block: var(--elven-space-1);
+  }
+
+  .scroll {
+    display: flex;
+    flex: none;
+    justify-content: center;
+    padding-block: var(--elven-space-1);
+    color: var(--elven-color-vellum-ink);
+    cursor: default;
+  }
+
+  .item {
+    position: relative;
+    padding-block: var(--elven-space-1);
+    padding-inline: var(--elven-space-4) var(--elven-space-5);
+    font-size: var(--_font-size);
+    line-height: var(--elven-line-height-normal);
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    outline: none;
+    user-select: none;
+  }
+
+  /* The option under the pointer or the keyboard: the linen catches the light. */
+  .item[data-highlighted] {
+    background-color: var(--elven-color-vellum-light);
+  }
+
+  /* The chosen option: a red thread stitched down its start edge. */
+  .item[data-state='checked']::before {
+    content: '';
+    position: absolute;
+    inset-block: var(--elven-space-1);
+    inset-inline-start: var(--elven-space-2);
+    inline-size: calc(var(--elven-space-1) * 0.75);
+    border-radius: 1px;
+    background-color: var(--elven-color-rubric);
+  }
+
+  .item[data-disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .groupLabel {
+    padding-block: var(--elven-space-1) 0;
+    padding-inline: var(--elven-space-4);
+    font-size: calc(var(--_font-size) * 0.95);
+    font-style: italic;
+    font-variant-caps: all-small-caps;
+    letter-spacing: var(--elven-letter-spacing-caps);
+  }
+
+  .separator {
+    block-size: 0;
+    margin-block: var(--elven-space-1);
+    margin-inline: var(--elven-space-3);
+    border-block-start: 1px dashed var(--elven-color-vellum-ink);
+    opacity: 0.6;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cloth {
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .field[data-frame='line'] .control {
+      border-block-end-color: ButtonText;
+    }
+
+    .field[data-frame] .control {
+      box-shadow: none;
+    }
+
+    .field[data-frame='box'] .control {
+      border-color: ButtonText;
+    }
+
+    .control::after {
+      display: none;
+    }
+
+    .control:focus-visible {
+      outline: 2px solid Highlight;
+      outline-offset: 2px;
+    }
+
+    .rod,
+    .rod::before,
+    .rod::after {
+      background: CanvasText;
+    }
+
+    .cloth {
+      border-inline: 1px solid CanvasText;
+      background: Canvas;
+    }
+
+    .item[data-highlighted] {
+      background-color: Highlight;
+      color: HighlightText;
+    }
+
+    .item[data-state='checked']::before {
+      background-color: CanvasText;
+    }
+
+    .item[data-highlighted][data-state='checked']::before {
+      background-color: HighlightText;
+    }
+
+    .separator {
+      border-block-start-color: CanvasText;
+    }
+  }
+}
