@@ -149,6 +149,8 @@ src/index.ts      the single public entry point
   exported from `src/index.ts`.
 - Added on request, outside the 8: `Switch`, a candle that is lit when it is
   on (see `docs/adr/0010-candle-switch.md`).
+- Added on request, outside the 8: `Select`, a linen banner of options on
+  Radix Select (see `docs/adr/0011-linen-banner-select.md`).
 - Each component lives in its own folder:
   `src/components/Button/{Button.tsx, Button.module.css, Button.test.tsx, Button.stories.tsx, index.ts}`.
   It is exported from `src/index.ts`.
