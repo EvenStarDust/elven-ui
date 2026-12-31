@@ -17,7 +17,8 @@ linen color over a dark green, a wax red and the theme's accent.
 - **Radix Select, pinned to 2.3.7.** It is the version whose internal
   packages (popper, portal, focus scope, dismissable layer) are the same as
   those `@radix-ui/react-dialog`, `-popover` and `-tooltip` already pull in,
-  so almost nothing is bundled twice. Newer versions use newer internals.
+  so almost nothing is bundled twice. Newer versions, 2.3.8 included, use
+  newer internals, so the version is pinned exactly rather than with `~`.
 - **Flat compound API.** `Select` renders the field and the banner;
   `SelectItem`, `SelectGroup` (with a `label` prop) and `SelectSeparator` go
   inside it. Radix's trigger, value, portal and viewport parts stay internal.
@@ -38,8 +39,8 @@ linen color over a dark green, a wax red and the theme's accent.
 
 ## Consequences
 
-- A new runtime dependency. Upgrading it should keep its internals in step
-  with the other Radix packages.
+- A new runtime dependency. Upgrading it means moving every Radix package
+  together, so their internals stay shared.
 - The field's styles are duplicated from Input. A change to Input's frames
   has to be made in `Select.module.css` too.
 - Radix Select removes the content at once on close, so the banner unfurls
